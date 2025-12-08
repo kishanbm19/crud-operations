@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add student</title>
+</head>
+<body>
+    <h2>Add the student</h2>
+    <form method="POST">
+         {% csrf_token %}
+        <p><label>NAME:</label>
+            <input type="text" name="name" required>
+        </p>
+
+        <p><label>AGE:</label>
+        <input type="number" name="age" required>
+    </p>
+    <p><button type="submit">SAVE</button></p>
+    </form>
+    <p>
+        <a href="{% url 'read' %}">BACK TO LIST</a>
+    </p>
+</body>
+</html>

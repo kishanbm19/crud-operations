@@ -1,6 +1,7 @@
 from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse
 from .models import student
+from django.shortcuts import render,redirect
 
 
 
@@ -12,9 +13,9 @@ def add(request):
         age = request.POST.get("age")
 
         student.objects.create(name=name, age=age)
-        return HttpResponse("Student added")
+        return redirect("read")
 
-    return HttpResponse("Send name and age using POST")
+    return render(request,'add.html')
 
 
 # READ
@@ -26,7 +27,7 @@ def list_students(request):
     if not text:
         text = "No students found"
 
-    return HttpResponse(text)
+    return render(request,'read.html',{'students': students})
 
 
 # UPDATE
@@ -38,9 +39,9 @@ def update(request, id):
         s.name = request.POST.get("name", s.name)
         s.age = request.POST.get("age", s.age)
         s.save()
-        return HttpResponse("Student updated")
+        return redirect("read")
 
-    return HttpResponse("Send new name and age using POST")
+    return render(request,'update.html' ,{'student': s})
 
 
 # DELETE
@@ -50,6 +51,6 @@ def delete(request, id):
 
     if request.method == "POST":
         s.delete()
-        return HttpResponse("Student deleted")
+        return redirect("read")
 
-    return HttpResponse("Send POST request to delete")
+    return render(request,'delete.html',{'s': s})

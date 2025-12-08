@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELETE</title>
+</head>
+<body>
+    <h2>DELETE STUDENT</h2>
+    <p>DO YOU WANT TO DELETE THIS STUDENT</p>
+    <p><strong>ID:</strong>{{s.id}}<br>
+        <strong>NAME:</strong>{{s.name}}<br>
+        <strong>AGE</strong>{{s.age}}<br>
+    </p>
+    <form method="POST">
+        {% csrf_token %}
+        ><button type="submit">DELETE</button>
+    </form>
+    <a href="{% url 'read' %}">BACK</a>
+</body>
+</html>

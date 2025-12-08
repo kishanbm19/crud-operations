@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPDATE</title>
+</head>
+<body>
+    <h2>UPDATE THE STUDENT DETAILS (ID:{{ student.id }})</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <p>
+            <label>NAME</label>
+            <input type="text" name="name" value="{{student.name}}" required> 
+        </p>
+        <p>
+            <label>AGE</label>
+            <input type="number" name="age" value="{{student.age}}" required>
+        </p><p>
+        <button type="submit">SAVE</button></p>
+    </form>
+    <p>
+        <a href="{% url 'read' %}">BACK TO THE LIST</a>
+    </p>
+    
+</body>
+</html>

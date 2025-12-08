@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIST OF STUDENTS</title>
+    <H2> Student list</H2>
+    <p> <a href="{% url 'add' %}">ADD STUDENT</a></p>
+    {% if students %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>AGE</th>
+            <th>ACTIONS</th>
+        </tr>
+        {% for  s in students %}
+        <tr>
+            <td>{{s.id}}</td>
+            <td>{{s.name}}</td>
+            <td>{{s.age}}</td>
+            <td><a href="{% url 'update' s.id %}">UPDATE</a></td>
+            <td><a href="{% url 'delete' s.id %}">DELETE</a></td>
+
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+     <p>NO STUDENTS FOUND</p>
+    {% endif %}
+</head>
+<body>
+    
+</body>
+</html>
